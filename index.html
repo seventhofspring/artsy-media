@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artsy media&rsquo; — Influencer Marketing Agency</title>
+  <meta
+    name="description"
+    content="Artsy media' is an influencer marketing agency aligning ambitious brands with discerning creators through thoughtful cultural strategy."
+  />
+
+  <!-- Subtle Editorial Typography: Plus Jakarta Sans + Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css?v=9" />
+</head>
+<body>
+  <!-- Subtle Curtain Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-mark">
+        <img
+          src="assets/logo-wordmark.png"
+          alt="Artsy media'"
+          width="677"
+          height="389"
+          class="logo-wordmark logo-wordmark--preloader"
+        />
+      </div>
+      <div class="preloader-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-lockup" aria-label="Artsy media' Home">
+        <img
+          src="assets/logo-wordmark.png"
+          alt="Artsy media'"
+          width="677"
+          height="389"
+          class="logo-wordmark logo-wordmark--header"
+        />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#philosophy" class="nav-link" data-section="philosophy">Manifesto</a>
+        <a href="#capabilities" class="nav-link" data-section="capabilities">Capabilities</a>
+        <a href="#work" class="nav-link" data-section="work">Formats</a>
+        <a href="#process" class="nav-link" data-section="process">Approach</a>
+        <a href="#founder" class="nav-link" data-section="founder">Founder</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Partner With Us</a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#philosophy" class="mobile-nav-link">Manifesto</a>
+        <a href="#capabilities" class="mobile-nav-link">Capabilities</a>
+        <a href="#work" class="mobile-nav-link">Formats</a>
+        <a href="#process" class="mobile-nav-link">Approach</a>
+        <a href="#founder" class="mobile-nav-link">Founder</a>
+        <a href="#contact" class="mobile-nav-link mobile-nav-cta">Partner With Us</a>
+      </nav>
+      <div class="drawer-footer">
+        <p>Start a Campaign</p>
+        <a href="mailto:artsyymediaa@gmail.com">artsyymediaa@gmail.com</a>
+        <a href="tel:+919477462057">+91 94774 62057</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <!-- Organic Wave Backdrop inspired directly by the logo -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <svg class="wave-layer wave-layer-1" viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path
+            d="M-60,180 C220,90 360,340 680,220 C980,108 1120,-20 1500,120 L1500,960 L-60,960 Z"
+            fill="#AFDCFD"
+            fill-opacity="0.34"
+          />
+        </svg>
+        <svg class="wave-layer wave-layer-2" viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path
+            d="M-60,420 C260,320 440,560 760,430 C1080,300 1240,460 1500,340 L1500,960 L-60,960 Z"
+            fill="#FDF6BF"
+            fill-opacity="0.58"
+          />
+        </svg>
+        <div class="hero-orb orb-blue" data-parallax="0.03"></div>
+        <div class="hero-orb orb-yellow" data-parallax="-0.025"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner" style="--delay: 0.16s">Where considered</span></span>
+            <span class="line-mask"><span class="line-inner" style="--delay: 0.25s"><em>ideas</em> meet credible</span></span>
+            <span class="line-mask"><span class="line-inner" style="--delay: 0.34s">creator media.</span></span>
+          </h1>
+
+          <p class="hero-subtitle reveal-hero" style="--delay: 0.44s">
+            Artsy media&rsquo; is a formal influencer marketing agency dedicated to aligning ambitious brands
+            with discerning creators&mdash;built from the ground up to turn clear brand thinking into
+            meaningful cultural presence.
+          </p>
+
+          <div class="hero-cta-group reveal-hero" style="--delay: 0.54s">
+            <a href="https://wa.me/919477462057" class="btn btn-primary">
+              <span>Initiate a Campaign</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#work" class="btn btn-secondary">Connect With Us</a>
+            <a
+              href="https://forms.gle/zNwzkjQzZzewvEv46"
+              class="btn btn-secondary"
+            >
+              Creator Registration
+            </a>
+            <a
+              href="https://whatsapp.com/channel/0029VbCwwGfIt5rvyFiTHB21"
+              class="btn btn-secondary"
+            >
+              WhatsApp Channel
+            </a>
+          </div>
+
+          <div class="hero-footnotes reveal-hero" style="--delay: 0.64s">
+            <div class="footnote-item">
+              <span class="footnote-label">Methodology</span>
+              <span class="footnote-val">Editorial-first creator casting</span>
+            </div>
+            <div class="footnote-divider" aria-hidden="true"></div>
+            <div class="footnote-item">
+              <span class="footnote-label">Status</span>
+              <span class="footnote-val">Now welcoming founding brand partners</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase reveal-hero" style="--delay: 0.28s">
+          <div class="showcase-card">
+            <div class="showcase-frame">
+              <img
+                src="assets/logo.jpg?v=2"
+                alt="Artsy media' official brand identity"
+                class="showcase-logo-img"
+              />
+            </div>
+
+            <div class="showcase-meta">
+              <p class="meta-kicker">Influencer Marketing</p>
+              <p class="meta-title">Where <em>Brands</em> &amp; Creators Spark Culture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Marquee Ribbon -->
+      <div class="sector-marquee" aria-label="Industries We Serve">
+        <div class="marquee-track">
+          <span>Luxury &amp; Beauty</span>
+          <span class="sep">&bull;</span>
+          <span>Consumer Technology</span>
+          <span class="sep">&bull;</span>
+          <span>Modern Hospitality</span>
+          <span class="sep">&bull;</span>
+          <span>Apparel &amp; Design</span>
+          <span class="sep">&bull;</span>
+          <span>Fine Food &amp; Beverage</span>
+          <span class="sep">&bull;</span>
+          <span>Wellness &amp; Culture</span>
+          <span class="sep">&bull;</span>
+          <span>Luxury &amp; Beauty</span>
+          <span class="sep">&bull;</span>
+          <span>Consumer Technology</span>
+          <span class="sep">&bull;</span>
+          <span>Modern Hospitality</span>
+          <span class="sep">&bull;</span>
+          <span>Apparel &amp; Design</span>
+          <span class="sep">&bull;</span>
+          <span>Fine Food &amp; Beverage</span>
+          <span class="sep">&bull;</span>
+          <span>Wellness &amp; Culture</span>
+          <span class="sep">&bull;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Section: Dramatic Editorial Outburst -->
+    <section class="section outburst-section" id="philosophy" aria-label="Agency Statement">
+      <div class="outburst-aura" aria-hidden="true"></div>
+      <div class="container outburst-wrap">
+        <div class="outburst-frame reveal-outburst">
+          <span class="outburst-rule" aria-hidden="true"></span>
+          <h2 class="outburst-statement">
+            <span class="outburst-line">Influence</span>
+            <span class="outburst-line">without an <em>idea</em></span>
+            <span class="outburst-line outburst-accent">is noise.</span>
+          </h2>
+          <span class="outburst-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="section capabilities-section" id="capabilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">02 / Capabilities</p>
+            <h2 class="section-title">End-to-end partnership from brief to delivery.</h2>
+          </div>
+          <p class="section-aside">
+            Structured campaign architectures designed for brands ready to build authentic creator
+            partnerships from day one.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="cap-card cap-tone-blue reveal" style="--stagger: 0.04s">
+            <div class="cap-top">
+              <span class="cap-num">01</span>
+              <span class="cap-tag">Strategy</span>
+            </div>
+            <h3>Influencer Strategy &amp; Architecture</h3>
+            <p>
+              Market mapping, cultural whitespace analysis, channel mix design, and campaign narrative
+              frameworks calibrated to launch or reposition your brand.
+            </p>
+            <ul class="cap-list">
+              <li>Category &amp; Competitor Audits</li>
+              <li>Creative Campaign Territory</li>
+              <li>Structured Campaign Roadmaps</li>
+            </ul>
+          </article>
+
+          <article class="cap-card cap-tone-yellow reveal" style="--stagger: 0.12s">
+            <div class="cap-top">
+              <span class="cap-num">02</span>
+              <span class="cap-tag">Casting</span>
+            </div>
+            <h3>Talent Curation &amp; Contracting</h3>
+            <p>
+              Bespoke talent shortlists selected for voice, aesthetic alignment, and audience
+              credibility&mdash;backed by transparent negotiation and rights management.
+            </p>
+            <ul class="cap-list">
+              <li>Curated Creator Shortlists</li>
+              <li>Qualitative Voice &amp; Fit Review</li>
+              <li>Licensing &amp; Exclusivity Structuring</li>
+            </ul>
+          </article>
+
+          <article class="cap-card cap-tone-yellow reveal" style="--stagger: 0.20s">
+            <div class="cap-top">
+              <span class="cap-num">03</span>
+              <span class="cap-tag">Production</span>
+            </div>
+            <h3>Creative Direction &amp; Studio</h3>
+            <p>
+              Editorial art direction, creator treatment decks, remote or on-set production oversight,
+              and quality review so every frame honors your visual identity.
+            </p>
+            <ul class="cap-list">
+              <li>Bespoke Creator Briefs &amp; Moodboards</li>
+              <li>Co-Branded Editorial Shoots</li>
+              <li>Multi-Format Cutdowns &amp; Approvals</li>
+            </ul>
+          </article>
+
+          <article class="cap-card cap-tone-blue reveal" style="--stagger: 0.28s">
+            <div class="cap-top">
+              <span class="cap-num">04</span>
+              <span class="cap-tag">Partnership</span>
+            </div>
+            <h3>Amplification &amp; Reporting</h3>
+            <p>
+              Paid creator whitelisting, launch coordination, live campaign stewardship, and clear
+              post-campaign wrap reports focused on qualitative takeaways.
+            </p>
+            <ul class="cap-list">
+              <li>Creator Licensing &amp; Paid Social</li>
+              <li>Launch Coordination &amp; Moderation</li>
+              <li>Clear Post-Campaign Wrap Dossier</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formats & Direct Inquiry Section -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="section-header work-header reveal">
+          <div>
+            <p class="eyebrow">03 / Formats</p>
+            <h2 class="section-title">Formats built to connect brand ideas with culture.</h2>
+          </div>
+          <p class="section-aside">
+            Every engagement is custom-scoped around your brief. Reach out directly through our
+            partnership form to start shaping a campaign together.
+          </p>
+        </div>
+
+        <div class="formats-connect-card reveal" style="--stagger: 0.08s">
+          <div class="formats-connect-copy">
+            <span class="formats-kicker">Direct Partnership Form</span>
+            <h3 class="formats-display">
+              Ready to shape your next <em>cultural</em> moment?
+            </h3>
+            <p>
+              Share your brand goals, target timeline, and campaign context directly with our team
+              to initiate a tailored partnership brief.
+            </p>
+          </div>
+          <div class="formats-connect-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span>Connect With Us</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Connect With Brand</a>
+            <a
+              href="https://forms.gle/zNwzkjQzZzewvEv46"
+              class="btn btn-secondary"
+            >
+              Influencer Registration
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach / Process Section -->
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">04 / Approach</p>
+            <h2 class="section-title">A disciplined three-stage cadence.</h2>
+          </div>
+          <p class="section-aside">
+            Select any phase to inspect deliverables, governance milestones, and client checkpoints.
+          </p>
+        </div>
+
+        <div class="process-layout reveal">
+          <div class="process-steps" role="tablist" aria-label="Agency Workflow Phases">
+            <div class="process-track" aria-hidden="true">
+              <div class="process-track-fill" id="processTrackFill"></div>
+            </div>
+            <button class="process-step active" role="tab" aria-selected="true" data-step="0">
+              <span class="step-num">01</span>
+              <span class="step-label">Discovery &amp; Brand Audit</span>
+            </button>
+            <button class="process-step" role="tab" aria-selected="false" data-step="1">
+              <span class="step-num">02</span>
+              <span class="step-label">Idea Architecture</span>
+            </button>
+            <button class="process-step" role="tab" aria-selected="false" data-step="2">
+              <span class="step-num">03</span>
+              <span class="step-label">Casting &amp; Production</span>
+            </button>
+          </div>
+
+          <div class="process-detail-card" id="processDetail">
+            <p class="process-phase-tag" id="processPhaseTag">Phase 01 &bull; Kickoff</p>
+            <h3 id="processTitle">Discovery &amp; Brand Audit</h3>
+            <p id="processBody">
+              We immerse ourselves in your brand equities, commercial priorities, and target cultural
+              communities&mdash;establishing clear guardrails before a single creator is contacted.
+            </p>
+            <div class="process-deliverables" id="processDeliverables">
+              <span>Brand Positioning Synthesis</span>
+              <span>Audience &amp; Channel Opportunity Map</span>
+              <span>Campaign Guardrails Brief</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Founder Section -->
+    <section class="section founder-section" id="founder">
+      <div class="container founder-grid">
+        <div class="founder-media reveal">
+          <div class="founder-card">
+            <div class="founder-frame">
+              <img
+                src="assets/founder.jpg"
+                alt="Aditi Chakraborty — Founder of Artsy media'"
+                class="founder-photo"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-copy reveal" style="--stagger: 0.12s">
+          <p class="eyebrow">05 / About Founder</p>
+          <h2 class="section-title">Meet <em>Aditi</em> Chakraborty.</h2>
+          <p class="founder-role">Founder, Artsy media&rsquo; &bull; Advocate</p>
+          <p class="founder-bio">
+            Aditi Chakraborty founded Artsy media&rsquo; to bridge clear brand thinking with credible
+            creator voices&mdash;shaping collaborations that feel considered, authentic, and
+            culturally grounded.
+          </p>
+          <p class="founder-bio">
+            Bringing an advocate&rsquo;s precision alongside creative direction, she guides brands
+            and creators from initial concept through thoughtful partnership execution.
+          </p>
+          <div class="founder-links">
+            <a href="mailto:baundhuli@gmail.com" class="btn btn-primary btn-sm">
+              <span>Email Aditi</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/aditi-chakraborty-9b9a43342?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios"
+              class="btn btn-secondary btn-sm"
+            >
+              LinkedIn Profile
+            </a>
+            <a href="https://www.instagram.com/baundhuli/" class="btn btn-secondary btn-sm">
+              Instagram (@baundhuli)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Channels Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-details reveal">
+          <div class="detail-row">
+            <span>Start a Campaign</span>
+            <div class="detail-links">
+              <a href="mailto:artsyymediaa@gmail.com">artsyymediaa@gmail.com</a>
+              <a href="tel:+919477462057">+91 94774 62057</a>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span>Influencer Registration</span>
+            <a href="https://forms.gle/zNwzkjQzZzewvEv46">
+              Creator Registration Form &rarr;
+            </a>
+          </div>
+          <div class="detail-row">
+            <span>Founder &mdash; Aditi Chakraborty</span>
+            <div class="detail-links">
+              <a href="mailto:baundhuli@gmail.com">baundhuli@gmail.com</a>
+              <a
+                href="https://www.linkedin.com/in/aditi-chakraborty-9b9a43342?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios"
+              >
+                LinkedIn Profile &rarr;
+              </a>
+            </div>
+          </div>
+          <div class="detail-row detail-row--wide">
+            <span>Channels &amp; Socials</span>
+            <div class="social-links">
+              <a
+                href="https://www.instagram.com/artsymedia.in?jplx=cHNrZzFnbG11MjVm"
+                class="social-pill"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029VbCwwGfIt5rvyFiTHB21"
+                class="social-pill"
+              >
+                WhatsApp Channel
+              </a>
+              <a
+                href="https://www.linkedin.com/company/artsymedia/"
+                class="social-pill"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://x.com/artsymedia_in?s=11"
+                class="social-pill"
+              >
+                X
+              </a>
+              <a
+                href="https://www.threads.com/@artsymedia.in?igshid=NTc4MTIwNjQ2YQ=="
+                class="social-pill"
+              >
+                Threads
+              </a>
+              <a
+                href="https://youtube.com/@artsymedia-in?si=tF_JzgK84o_a3HrW"
+                class="social-pill"
+              >
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Formal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-lockup" aria-label="Artsy media' Home">
+          <img
+            src="assets/logo-wordmark.png"
+            alt="Artsy media'"
+            width="677"
+            height="389"
+            class="logo-wordmark logo-wordmark--footer"
+          />
+        </a>
+        <p class="footer-summary">
+          A formal influencer marketing agency crafting thoughtful connections between distinctive
+          brands and discerning creators.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Agency</h4>
+          <a href="#philosophy">Manifesto</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#work">Formats</a>
+          <a href="#process">Approach</a>
+          <a href="#founder">About Founder</a>
+        </div>
+        <div>
+          <h4>Start a Campaign</h4>
+          <a href="#contact">Partner With Us</a>
+          <a href="mailto:artsyymediaa@gmail.com">artsyymediaa@gmail.com</a>
+          <a href="tel:+919477462057">+91 94774 62057</a>
+          <a href="https://forms.gle/zNwzkjQzZzewvEv46">
+            Influencer Registration
+          </a>
+        </div>
+        <div>
+          <h4>Founder &amp; Socials</h4>
+          <a
+            href="https://www.linkedin.com/in/aditi-chakraborty-9b9a43342?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios"
+          >
+            Aditi Chakraborty (LinkedIn)
+          </a>
+          <a href="mailto:baundhuli@gmail.com">baundhuli@gmail.com</a>
+          <a
+            href="https://www.instagram.com/artsymedia.in?jplx=cHNrZzFnbG11MjVm"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://whatsapp.com/channel/0029VbCwwGfIt5rvyFiTHB21"
+          >
+            WhatsApp Channel
+          </a>
+          <a
+            href="https://www.linkedin.com/company/artsymedia/"
+          >
+            LinkedIn
+          </a>
+          <a href="https://x.com/artsymedia_in?s=11">
+            X
+          </a>
+          <a
+            href="https://www.threads.com/@artsymedia.in?igshid=NTc4MTIwNjQ2YQ=="
+          >
+            Threads
+          </a>
+          <a
+            href="https://youtube.com/@artsymedia-in?si=tF_JzgK84o_a3HrW"
+          >
+            YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Artsy media&rsquo;. All rights reserved.</p>
+      <a href="#hero" class="back-to-top" aria-label="Back to top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>
