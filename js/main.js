@@ -390,44 +390,24 @@
      ------------------------------------------------------------------------ */
   const PROCESS_PHASES = [
     {
-      tag: "Phase 01 • Kickoff",
-      title: "Discovery & Brand Audit",
-      body: "We immerse ourselves in your brand equities, commercial priorities, and target cultural communities—establishing clear guardrails before a single creator is contacted.",
-      deliverables: [
-        "Brand Positioning Synthesis",
-        "Audience & Channel Opportunity Map",
-        "Campaign Guardrails Brief"
-      ]
+      title: "Discovery & Brand Fit",
+      body: "We start by getting to know your product, commercial goals, and the communities you want to reach—so the brief is clear before we reach out to a single creator."
     },
     {
-      tag: "Phase 02 • Strategy",
-      title: "Idea Architecture",
-      body: "Our strategists author the overarching creative thesis, campaign narrative pillars, and format strategy so every piece of creator media reinforces one unmistakable idea.",
-      deliverables: [
-        "Campaign Creative Territory",
-        "Creator Briefing Playbook",
-        "Whitelisting & Rights Matrix"
-      ]
+      title: "Campaign Concept",
+      body: "We shape the campaign angle, creator formats, and content guidelines so every piece feels cohesive without sounding scripted."
     },
     {
-      tag: "Phase 03 • Execution",
       title: "Casting & Production",
-      body: "We present curated talent shortlists, negotiate transparent contracts, and steward every creative draft from moodboard through final cut approval.",
-      deliverables: [
-        "Curated Talent Shortlists",
-        "Contract & Usage Stewardship",
-        "Editorial Quality Review"
-      ]
+      body: "We shortlist creators, handle contracts, and guide each piece from initial concept through final sign-off."
     }
   ];
 
   const processSteps = document.querySelectorAll(".process-step");
   const processTrackFill = document.getElementById("processTrackFill");
   const processDetail = document.getElementById("processDetail");
-  const processPhaseTag = document.getElementById("processPhaseTag");
   const processTitle = document.getElementById("processTitle");
   const processBody = document.getElementById("processBody");
-  const processDeliverables = document.getElementById("processDeliverables");
 
   processSteps.forEach((stepBtn) => {
     stepBtn.addEventListener("click", () => {
@@ -447,10 +427,8 @@
 
       processDetail?.classList.add("is-switching");
       window.setTimeout(() => {
-        processPhaseTag.textContent = data.tag;
-        processTitle.textContent = data.title;
-        processBody.textContent = data.body;
-        processDeliverables.innerHTML = data.deliverables.map((d) => `<span>${d}</span>`).join("");
+        if (processTitle) processTitle.textContent = data.title;
+        if (processBody) processBody.textContent = data.body;
         processDetail?.classList.remove("is-switching");
       }, 190);
     });
