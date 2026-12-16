@@ -390,16 +390,16 @@
      ------------------------------------------------------------------------ */
   const PROCESS_PHASES = [
     {
-      title: "Discovery & Brand Fit",
-      body: "We start by getting to know your product, commercial goals, and the communities you want to reach—so the brief is clear before we reach out to a single creator."
+      title: "Understanding Your Brand",
+      body: "We learn about your product, budget, and target audience first so every creator we suggest makes sense for your goals."
     },
     {
-      title: "Campaign Concept",
-      body: "We shape the campaign angle, creator formats, and content guidelines so every piece feels cohesive without sounding scripted."
+      title: "Planning the Content",
+      body: "We decide on the campaign idea, platforms, and content style, then share clear briefs with the selected creators."
     },
     {
-      title: "Casting & Production",
-      body: "We shortlist creators, handle contracts, and guide each piece from initial concept through final sign-off."
+      title: "Going Live & Wrapping Up",
+      body: "We handle contracts, review drafts, coordinate launch days, and send you a straightforward wrap-up once the campaign finishes."
     }
   ];
 
