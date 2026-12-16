@@ -1557,6 +1557,11 @@ body.is-ready .reveal-hero {
 /* ==========================================================================
    Process / Approach Timeline
    ========================================================================== */
+.process-section {
+  background: linear-gradient(180deg, var(--sky-soft) 0%, var(--canvas) 35%, var(--canvas) 100%);
+  border-top: 1px solid var(--hairline);
+}
+
 .process-layout {
   display: grid;
   gap: 2rem;
@@ -1638,10 +1643,12 @@ body.is-ready .reveal-hero {
 }
 
 .process-detail-card {
-  background: linear-gradient(135deg, var(--surface) 0%, var(--butter-soft) 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--butter-soft) 58%, var(--sky-soft) 100%);
   border: 1px solid var(--hairline);
+  border-top: 3px solid var(--crimson);
   border-radius: var(--radius-lg);
   padding: clamp(1.8rem, 3.5vw, 2.5rem);
+  box-shadow: var(--shadow-soft);
   transition: opacity 0.26s ease, transform 0.26s var(--ease-editorial);
 }
 
