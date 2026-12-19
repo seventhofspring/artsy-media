@@ -2120,6 +2120,22 @@ body.is-ready .reveal-hero {
   color: var(--ink-subtle);
 }
 
+.footer-bottom-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-admin-link {
+  color: var(--ink-subtle);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-admin-link:hover {
+  color: var(--crimson);
+}
+
 .back-to-top {
   font-weight: 600;
   color: var(--crimson);
