@@ -609,18 +609,58 @@
   });
 
   /* ------------------------------------------------------------------------
-     11. Silent Background Visitor Tracking (Owner-only via local check)
+     11. Silent Background Visitor & Engagement Tracking (Owner Dashboard)
      ------------------------------------------------------------------------ */
-  try {
-    if (!sessionStorage.getItem("artsy_visit_logged")) {
-      fetch("https://countapi.mileshilliard.com/api/v1/hit/artsymedia-seventhofspring-2026", {
+  const COUNTER_BASE = "https://countapi.mileshilliard.com/api/v1/hit";
+  const trackHit = (key, { onceKey = null, keepalive = false } = {}) => {
+    try {
+      if (onceKey && sessionStorage.getItem(onceKey)) return;
+      fetch(`${COUNTER_BASE}/${key}`, {
         method: "GET",
-        cache: "no-store"
+        cache: "no-store",
+        keepalive
       })
         .then((res) => {
-          if (res.ok) sessionStorage.setItem("artsy_visit_logged", "1");
+          if (res.ok && onceKey) {
+            try {
+              sessionStorage.setItem(onceKey, "1");
+            } catch (_) {}
+          }
         })
         .catch(() => {});
-    }
-  } catch (_) {}
+    } catch (_) {}
+  };
+
+  trackHit("artsymedia-seventhofspring-2026", { onceKey: "artsy_visit_logged" });
+
+  const isMobileDevice =
+    window.matchMedia("(max-width: 860px)").matches ||
+    /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  trackHit(
+    isMobileDevice
+      ? "artsymedia-seventhofspring-mobile-2026"
+      : "artsymedia-seventhofspring-desktop-2026",
+    { onceKey: "artsy_device_logged" }
+  );
+
+  if (bgMusic) {
+    bgMusic.addEventListener("play", () => {
+      trackHit("artsymedia-seventhofspring-music-2026", { onceKey: "artsy_music_logged" });
+    });
+  }
+
+  document.querySelectorAll("a[href]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const href = link.getAttribute("href") || "";
+      if (href.includes("wa.me/")) {
+        trackHit("artsymedia-seventhofspring-wa-2026", { keepalive: true });
+      } else if (href.includes("forms.gle/")) {
+        trackHit("artsymedia-seventhofspring-form-2026", { keepalive: true });
+      } else if (href.includes("whatsapp.com/channel/")) {
+        trackHit("artsymedia-seventhofspring-channel-2026", { keepalive: true });
+      } else if (href.includes("instagram.com/artsymedia.in")) {
+        trackHit("artsymedia-seventhofspring-ig-2026", { keepalive: true });
+      }
+    });
+  });
 })();

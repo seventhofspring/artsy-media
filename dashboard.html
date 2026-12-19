@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Analytics Dashboard — Artsy media&rsquo;</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
+  <style>
+    .dash-shell {
+      min-height: 100vh;
+      padding: 2.5rem 0 4rem;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(253, 246, 191, 0.55), transparent 45%),
+        radial-gradient(circle at 88% 84%, rgba(175, 220, 253, 0.45), transparent 45%),
+        var(--canvas);
+    }
+
+    .dash-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .login-wrap {
+      max-width: 420px;
+      margin: 4rem auto;
+      padding: 2.25rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .login-wrap h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .login-wrap p {
+      margin: 0 0 1.5rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .login-error {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--crimson);
+      min-height: 1.2em;
+    }
+
+    .dash-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .dash-head h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 500;
+    }
+
+    .dash-updated {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-subtle);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      padding: 1.5rem 1.65rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kpi-card--highlight {
+      background: linear-gradient(145deg, var(--butter-soft) 0%, #FFFFFF 65%, var(--sky-soft) 100%);
+      border-top: 3px solid var(--crimson);
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-card--highlight .kpi-value {
+      color: var(--crimson);
+    }
+
+    .dash-panels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .dash-panel {
+      padding: 1.75rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dash-panel h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-row-head strong {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--crimson);
+      transition: width 0.55s var(--ease-editorial);
+    }
+
+    .bar-fill--sky {
+      background: #4e9bd6;
+    }
+
+    .dash-note {
+      margin-top: 1.75rem;
+      font-size: 0.84rem;
+      color: var(--ink-subtle);
+    }
+  </style>
+</head>
+<body>
+  <main class="dash-shell">
+    <div class="container">
+      <div class="dash-topbar">
+        <a href="./" class="brand-lockup" aria-label="Back to Artsy media' website">
+          <img
+            src="assets/logo-wordmark.png"
+            alt="Artsy media'"
+            width="677"
+            height="389"
+            class="logo-wordmark logo-wordmark--header"
+          />
+        </a>
+        <div class="dash-actions">
+          <a href="./" class="btn btn-secondary btn-sm">View Website</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshBtn" hidden>Refresh Stats</button>
+          <button type="button" class="btn btn-primary btn-sm" id="logoutBtn" hidden>Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Login Gate -->
+      <section class="login-wrap" id="loginView">
+        <h1>Owner Analytics</h1>
+        <p>Sign in to view live visitor and campaign engagement stats for Artsy media&rsquo;.</p>
+        <form class="login-form" id="loginForm">
+          <div class="field">
+            <label for="dashUser">Username</label>
+            <input type="text" id="dashUser" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="dashPass">Password</label>
+            <input type="password" id="dashPass" autocomplete="current-password" required />
+          </div>
+          <p class="login-error" id="loginError" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashboardView" hidden>
+        <div class="dash-head">
+          <div>
+            <h1>Website Visitor Overview</h1>
+            <p class="dash-updated" id="lastUpdated">Loading live counts...</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-card--highlight">
+            <span class="kpi-label">Total Website Visits</span>
+            <div class="kpi-value" id="statVisits">&mdash;</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Campaign WhatsApp Clicks</span>
+            <div class="kpi-value" id="statWa">&mdash;</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Creator Form Clicks</span>
+            <div class="kpi-value" id="statForm">&mdash;</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Music Plays</span>
+            <div class="kpi-value" id="statMusic">&mdash;</div>
+          </div>
+        </div>
+
+        <div class="dash-panels">
+          <div class="dash-panel">
+            <h2>Visitor Devices</h2>
+            <div class="bar-list">
+              <div>
+                <div class="bar-row-head">
+                  <span>Desktop</span>
+                  <strong id="statDesktop">0</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="barDesktop"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>Mobile &amp; Tablet</span>
+                  <strong id="statMobile">0</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill--sky" id="barMobile"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <h2>Channel Click Breakdown</h2>
+            <div class="bar-list">
+              <div>
+                <div class="bar-row-head">
+                  <span>Start a Campaign (WhatsApp)</span>
+                  <strong id="statWaBreak">0</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="barWa"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>Creator Registration Form</span>
+                  <strong id="statFormBreak">0</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill--sky" id="barForm"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>WhatsApp Channel</span>
+                  <strong id="statChannel">0</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="barChannel"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>Instagram</span>
+                  <strong id="statIg">0</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill--sky" id="barIg"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="dash-note">
+          Stats are read live from CountAPI without adding to your visit count.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const EXPECTED_HASH = "f9f9bb59643ab1b510bb4f0995ff2a64b2a66f3cc7089a0fbb25f839b2dd80db";
+      const AUTH_KEY = "artsy_dash_authed";
+      const GET_BASE = "https://countapi.mileshilliard.com/api/v1/get";
+
+      const loginView = document.getElementById("loginView");
+      const dashboardView = document.getElementById("dashboardView");
+      const loginForm = document.getElementById("loginForm");
+      const loginError = document.getElementById("loginError");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const lastUpdated = document.getElementById("lastUpdated");
+
+      const sha256Hex = async (text) => {
+        const data = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      };
+
+      const fetchCount = async (key) => {
+        try {
+          const res = await fetch(`${GET_BASE}/${key}`, { cache: "no-store" });
+          if (!res.ok) return 0;
+          const json = await res.json();
+          const n = Number(json?.value);
+          return Number.isFinite(n) ? n : 0;
+        } catch (_) {
+          return 0;
+        }
+      };
+
+      const fmt = (n) => new Intl.NumberFormat().format(n);
+
+      const loadStats = async () => {
+        lastUpdated.textContent = "Refreshing live counts...";
+        const [visits, desktop, mobile, wa, form, channel, ig, music] = await Promise.all([
+          fetchCount("artsymedia-seventhofspring-2026"),
+          fetchCount("artsymedia-seventhofspring-desktop-2026"),
+          fetchCount("artsymedia-seventhofspring-mobile-2026"),
+          fetchCount("artsymedia-seventhofspring-wa-2026"),
+          fetchCount("artsymedia-seventhofspring-form-2026"),
+          fetchCount("artsymedia-seventhofspring-channel-2026"),
+          fetchCount("artsymedia-seventhofspring-ig-2026"),
+          fetchCount("artsymedia-seventhofspring-music-2026")
+        ]);
+
+        document.getElementById("statVisits").textContent = fmt(visits);
+        document.getElementById("statWa").textContent = fmt(wa);
+        document.getElementById("statForm").textContent = fmt(form);
+        document.getElementById("statMusic").textContent = fmt(music);
+
+        document.getElementById("statDesktop").textContent = fmt(desktop);
+        document.getElementById("statMobile").textContent = fmt(mobile);
+        const devTotal = Math.max(1, desktop + mobile);
+        document.getElementById("barDesktop").style.width = `${(desktop / devTotal) * 100}%`;
+        document.getElementById("barMobile").style.width = `${(mobile / devTotal) * 100}%`;
+
+        document.getElementById("statWaBreak").textContent = fmt(wa);
+        document.getElementById("statFormBreak").textContent = fmt(form);
+        document.getElementById("statChannel").textContent = fmt(channel);
+        document.getElementById("statIg").textContent = fmt(ig);
+        const clickMax = Math.max(1, wa, form, channel, ig);
+        document.getElementById("barWa").style.width = `${(wa / clickMax) * 100}%`;
+        document.getElementById("barForm").style.width = `${(form / clickMax) * 100}%`;
+        document.getElementById("barChannel").style.width = `${(channel / clickMax) * 100}%`;
+        document.getElementById("barIg").style.width = `${(ig / clickMax) * 100}%`;
+
+        lastUpdated.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+      };
+
+      const showDashboard = () => {
+        loginView.hidden = true;
+        dashboardView.hidden = false;
+        refreshBtn.hidden = false;
+        logoutBtn.hidden = false;
+        loadStats();
+      };
+
+      const showLogin = () => {
+        dashboardView.hidden = true;
+        refreshBtn.hidden = true;
+        logoutBtn.hidden = true;
+        loginView.hidden = false;
+      };
+
+      if (sessionStorage.getItem(AUTH_KEY) === EXPECTED_HASH) {
+        showDashboard();
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.textContent = "";
+        const u = document.getElementById("dashUser").value.trim();
+        const p = document.getElementById("dashPass").value;
+        const hash = await sha256Hex(`${u}:${p}`);
+        if (hash === EXPECTED_HASH) {
+          sessionStorage.setItem(AUTH_KEY, EXPECTED_HASH);
+          showDashboard();
+        } else {
+          loginError.textContent = "Invalid username or password.";
+        }
+      });
+
+      refreshBtn.addEventListener("click", loadStats);
+      logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(AUTH_KEY);
+        loginForm.reset();
+        showLogin();
+      });
+    })();
+  </script>
+</body>
+</html>
