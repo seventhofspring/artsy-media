@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seventhofspring.github.io/artsy-media/sitemap.xml
