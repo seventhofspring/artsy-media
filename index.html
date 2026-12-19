@@ -141,7 +141,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body>
   <!-- Subtle Curtain Preloader -->
@@ -287,6 +287,11 @@
             <div class="footnote-item">
               <span class="footnote-label">Status</span>
               <span class="footnote-val">Open for new brand partners</span>
+            </div>
+            <div class="footnote-divider" aria-hidden="true"></div>
+            <div class="footnote-item">
+              <span class="footnote-label">Visitors</span>
+              <span class="footnote-val" id="heroViewCount">&mdash;</span>
             </div>
           </div>
         </div>
@@ -698,10 +703,31 @@
 
     <div class="container footer-bottom">
       <p>&copy; <span id="currentYear">2026</span> Artsy media&rsquo;. All rights reserved.</p>
+      <p class="footer-views" id="footerViews">
+        <span class="view-dot" aria-hidden="true"></span>
+        <span><strong id="footerViewCount">&mdash;</strong> visits</span>
+      </p>
       <a href="#hero" class="back-to-top" aria-label="Back to top">Back to top &uarr;</a>
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <!-- Ambient Site Audio -->
+  <audio id="bgMusic" src="assets/ambient-theme.mp3" loop preload="auto"></audio>
+  <button
+    type="button"
+    class="music-toggle"
+    id="musicToggle"
+    aria-label="Toggle ambient music"
+    aria-pressed="false"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="music-label" id="musicLabel">Play Music</span>
+  </button>
+
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

@@ -513,4 +513,138 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* ------------------------------------------------------------------------
+     10. Ambient Background Music & Toggle
+     ------------------------------------------------------------------------ */
+  const bgMusic = document.getElementById("bgMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  const musicLabel = document.getElementById("musicLabel");
+  const TARGET_VOLUME = 0.36;
+  let fadeTimer = null;
+  let userPaused = false;
+
+  try {
+    userPaused = sessionStorage.getItem("artsy_music_muted") === "1";
+  } catch (_) {}
+
+  const updateMusicUI = (isPlaying) => {
+    if (!musicToggle || !musicLabel) return;
+    musicToggle.classList.toggle("is-playing", isPlaying);
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    musicLabel.textContent = isPlaying ? "Sound On" : "Play Music";
+  };
+
+  const fadeToVolume = (audio, target) => {
+    if (fadeTimer) window.clearInterval(fadeTimer);
+    audio.volume = 0.02;
+    fadeTimer = window.setInterval(() => {
+      if (audio.paused) {
+        window.clearInterval(fadeTimer);
+        fadeTimer = null;
+        return;
+      }
+      const next = Math.min(target, audio.volume + 0.03);
+      audio.volume = next;
+      if (next >= target) {
+        window.clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }, 65);
+  };
+
+  const tryStartMusic = async () => {
+    if (!bgMusic || userPaused || !bgMusic.paused) return;
+    try {
+      bgMusic.volume = 0.02;
+      await bgMusic.play();
+      fadeToVolume(bgMusic, TARGET_VOLUME);
+      updateMusicUI(true);
+    } catch (_) {
+      updateMusicUI(false);
+    }
+  };
+
+  if (bgMusic) {
+    bgMusic.addEventListener("play", () => updateMusicUI(true));
+    bgMusic.addEventListener("pause", () => updateMusicUI(false));
+
+    if (!userPaused) {
+      tryStartMusic();
+      const unlockOnFirstGesture = (e) => {
+        if (musicToggle && musicToggle.contains(e.target)) return;
+        if (!userPaused && bgMusic.paused) {
+          tryStartMusic();
+        }
+        document.removeEventListener("pointerdown", unlockOnFirstGesture);
+        document.removeEventListener("keydown", unlockOnFirstGesture);
+      };
+      document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
+      document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
+    }
+  }
+
+  musicToggle?.addEventListener("click", async () => {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      userPaused = false;
+      try {
+        sessionStorage.removeItem("artsy_music_muted");
+      } catch (_) {}
+      try {
+        await bgMusic.play();
+        fadeToVolume(bgMusic, TARGET_VOLUME);
+        updateMusicUI(true);
+      } catch (_) {
+        updateMusicUI(false);
+      }
+    } else {
+      userPaused = true;
+      try {
+        sessionStorage.setItem("artsy_music_muted", "1");
+      } catch (_) {}
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     11. Website Visitor Counter
+     ------------------------------------------------------------------------ */
+  const heroViewCount = document.getElementById("heroViewCount");
+  const footerViewCount = document.getElementById("footerViewCount");
+
+  const renderViewCount = (count) => {
+    const formatted = new Intl.NumberFormat().format(count);
+    if (heroViewCount) heroViewCount.textContent = `${formatted} visits`;
+    if (footerViewCount) footerViewCount.textContent = formatted;
+  };
+
+  const loadViewCount = async () => {
+    const cacheKey = "artsy_last_views";
+    const endpoint = "https://countapi.mileshilliard.com/api/v1/hit/artsymedia-seventhofspring-2026";
+    try {
+      const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
+      if (!res.ok) throw new Error("Counter unavailable");
+      const data = await res.json();
+      const val = Number(data?.value);
+      if (Number.isFinite(val) && val > 0) {
+        renderViewCount(val);
+        try {
+          localStorage.setItem(cacheKey, String(val));
+        } catch (_) {}
+        return;
+      }
+      throw new Error("Invalid counter payload");
+    } catch (_) {
+      try {
+        const cached = Number(localStorage.getItem(cacheKey) || "1");
+        renderViewCount(Number.isFinite(cached) && cached > 0 ? cached : 1);
+      } catch (_) {
+        renderViewCount(1);
+      }
+    }
+  };
+
+  loadViewCount();
 })();

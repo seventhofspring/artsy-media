@@ -2125,6 +2125,111 @@ body.is-ready .reveal-hero {
   color: var(--crimson);
 }
 
+.footer-views {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.footer-views strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.view-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(178, 4, 13, 0.14);
+}
+
+/* ==========================================================================
+   Floating Ambient Music Toggle
+   ========================================================================== */
+.music-toggle {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px -12px rgba(29, 27, 26, 0.24);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease,
+    border-color 0.25s ease, color 0.25s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--butter);
+  border-color: rgba(178, 4, 13, 0.28);
+}
+
+.music-toggle.is-playing {
+  border-color: rgba(178, 4, 13, 0.35);
+  color: var(--crimson);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.music-bars span {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 99px;
+  background: currentColor;
+  transition: height 0.25s ease;
+}
+
+.music-bars span:nth-child(2) {
+  height: 8px;
+}
+
+.music-bars span:nth-child(3) {
+  height: 5px;
+}
+
+.music-toggle.is-playing .music-bars span {
+  animation: soundBar 0.95s ease-in-out infinite alternate;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes soundBar {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 13px;
+  }
+}
+
 /* ==========================================================================
    Case Study Dossier Modal
    ========================================================================== */
