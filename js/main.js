@@ -609,42 +609,18 @@
   });
 
   /* ------------------------------------------------------------------------
-     11. Website Visitor Counter
+     11. Silent Background Visitor Tracking (Owner-only via local check)
      ------------------------------------------------------------------------ */
-  const heroViewCount = document.getElementById("heroViewCount");
-  const footerViewCount = document.getElementById("footerViewCount");
-
-  const renderViewCount = (count) => {
-    const formatted = new Intl.NumberFormat().format(count);
-    if (heroViewCount) heroViewCount.textContent = `${formatted} visits`;
-    if (footerViewCount) footerViewCount.textContent = formatted;
-  };
-
-  const loadViewCount = async () => {
-    const cacheKey = "artsy_last_views";
-    const endpoint = "https://countapi.mileshilliard.com/api/v1/hit/artsymedia-seventhofspring-2026";
-    try {
-      const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
-      if (!res.ok) throw new Error("Counter unavailable");
-      const data = await res.json();
-      const val = Number(data?.value);
-      if (Number.isFinite(val) && val > 0) {
-        renderViewCount(val);
-        try {
-          localStorage.setItem(cacheKey, String(val));
-        } catch (_) {}
-        return;
-      }
-      throw new Error("Invalid counter payload");
-    } catch (_) {
-      try {
-        const cached = Number(localStorage.getItem(cacheKey) || "1");
-        renderViewCount(Number.isFinite(cached) && cached > 0 ? cached : 1);
-      } catch (_) {
-        renderViewCount(1);
-      }
+  try {
+    if (!sessionStorage.getItem("artsy_visit_logged")) {
+      fetch("https://countapi.mileshilliard.com/api/v1/hit/artsymedia-seventhofspring-2026", {
+        method: "GET",
+        cache: "no-store"
+      })
+        .then((res) => {
+          if (res.ok) sessionStorage.setItem("artsy_visit_logged", "1");
+        })
+        .catch(() => {});
     }
-  };
-
-  loadViewCount();
+  } catch (_) {}
 })();
