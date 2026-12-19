@@ -141,7 +141,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
   <!-- Subtle Curtain Preloader -->
@@ -185,6 +185,20 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="music-toggle"
+          id="musicToggle"
+          aria-label="Toggle ambient music"
+          aria-pressed="false"
+        >
+          <span class="music-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="music-label" id="musicLabel">Play Music</span>
+        </button>
         <a href="https://wa.me/919477462057" class="btn btn-primary btn-sm">Start a Campaign</a>
         <button
           class="menu-toggle"
@@ -713,20 +727,6 @@
 
   <!-- Ambient Site Audio -->
   <audio id="bgMusic" src="assets/ambient-theme.mp3" loop preload="auto"></audio>
-  <button
-    type="button"
-    class="music-toggle"
-    id="musicToggle"
-    aria-label="Toggle ambient music"
-    aria-pressed="false"
-  >
-    <span class="music-bars" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
-    </span>
-    <span class="music-label" id="musicLabel">Play Music</span>
-  </button>
 
   <script src="js/main.js?v=5"></script>
 </body>
