@@ -515,98 +515,64 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Ambient Background Music & Toggle
+     10. One-Shot Soothing Piano Greeting (5.8s)
      ------------------------------------------------------------------------ */
   const bgMusic = document.getElementById("bgMusic");
-  const musicToggle = document.getElementById("musicToggle");
-  const musicLabel = document.getElementById("musicLabel");
-  const TARGET_VOLUME = 0.36;
+  const TARGET_VOLUME = 0.42;
   let fadeTimer = null;
-  let userPaused = false;
+  let introPlayed = false;
 
   try {
-    userPaused = sessionStorage.getItem("artsy_music_muted") === "1";
+    introPlayed = sessionStorage.getItem("artsy_intro_played") === "1";
   } catch (_) {}
-
-  const updateMusicUI = (isPlaying) => {
-    if (!musicToggle || !musicLabel) return;
-    musicToggle.classList.toggle("is-playing", isPlaying);
-    musicToggle.setAttribute("aria-pressed", String(isPlaying));
-    musicLabel.textContent = isPlaying ? "Sound On" : "Play Music";
-  };
 
   const fadeToVolume = (audio, target) => {
     if (fadeTimer) window.clearInterval(fadeTimer);
-    audio.volume = 0.02;
+    audio.volume = 0.05;
     fadeTimer = window.setInterval(() => {
       if (audio.paused) {
         window.clearInterval(fadeTimer);
         fadeTimer = null;
         return;
       }
-      const next = Math.min(target, audio.volume + 0.03);
+      const next = Math.min(target, audio.volume + 0.05);
       audio.volume = next;
       if (next >= target) {
         window.clearInterval(fadeTimer);
         fadeTimer = null;
       }
-    }, 65);
+    }, 50);
   };
 
-  const tryStartMusic = async () => {
-    if (!bgMusic || userPaused || !bgMusic.paused) return;
+  const tryStartIntro = async () => {
+    if (!bgMusic || introPlayed || !bgMusic.paused) return;
     try {
-      bgMusic.volume = 0.02;
+      bgMusic.volume = 0.05;
       await bgMusic.play();
+      introPlayed = true;
+      try {
+        sessionStorage.setItem("artsy_intro_played", "1");
+      } catch (_) {}
       fadeToVolume(bgMusic, TARGET_VOLUME);
-      updateMusicUI(true);
     } catch (_) {
-      updateMusicUI(false);
+      // Browser blocked unmuted autoplay; will trigger on first user interaction
     }
   };
 
-  if (bgMusic) {
-    bgMusic.addEventListener("play", () => updateMusicUI(true));
-    bgMusic.addEventListener("pause", () => updateMusicUI(false));
-
-    if (!userPaused) {
-      tryStartMusic();
-      const unlockOnFirstGesture = (e) => {
-        if (musicToggle && musicToggle.contains(e.target)) return;
-        if (!userPaused && bgMusic.paused) {
-          tryStartMusic();
-        }
+  if (bgMusic && !introPlayed) {
+    tryStartIntro();
+    const unlockOnFirstGesture = () => {
+      if (!introPlayed && bgMusic.paused) {
+        tryStartIntro();
+      }
+      if (introPlayed) {
         document.removeEventListener("pointerdown", unlockOnFirstGesture);
         document.removeEventListener("keydown", unlockOnFirstGesture);
-      };
-      document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
-      document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
-    }
-  }
-
-  musicToggle?.addEventListener("click", async () => {
-    if (!bgMusic) return;
-    if (bgMusic.paused) {
-      userPaused = false;
-      try {
-        sessionStorage.removeItem("artsy_music_muted");
-      } catch (_) {}
-      try {
-        await bgMusic.play();
-        fadeToVolume(bgMusic, TARGET_VOLUME);
-        updateMusicUI(true);
-      } catch (_) {
-        updateMusicUI(false);
       }
-    } else {
-      userPaused = true;
-      try {
-        sessionStorage.setItem("artsy_music_muted", "1");
-      } catch (_) {}
-      bgMusic.pause();
-      updateMusicUI(false);
-    }
-  });
+    };
+    document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
+    document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
+  }
 
   /* ------------------------------------------------------------------------
      11. Silent Background Visitor & Engagement Tracking (Owner Dashboard)

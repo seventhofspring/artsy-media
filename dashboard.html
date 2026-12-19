@@ -337,6 +337,8 @@
     </div>
   </main>
 
+  <audio id="loginPiano" src="assets/piano-intro.mp3" preload="auto"></audio>
+
   <script>
     (() => {
       "use strict";
@@ -438,6 +440,11 @@
         const hash = await sha256Hex(`${u}:${p}`);
         if (hash === EXPECTED_HASH) {
           sessionStorage.setItem(AUTH_KEY, EXPECTED_HASH);
+          const loginPiano = document.getElementById("loginPiano");
+          if (loginPiano) {
+            loginPiano.volume = 0.42;
+            loginPiano.play().catch(() => {});
+          }
           showDashboard();
         } else {
           loginError.textContent = "Invalid username or password.";
