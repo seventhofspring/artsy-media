@@ -560,16 +560,18 @@
   };
 
   if (bgMusic && !introPlayed) {
-    tryStartIntro();
     const unlockOnFirstGesture = () => {
-      if (!introPlayed && bgMusic.paused) {
-        tryStartIntro();
-      }
-      if (introPlayed) {
+      tryStartIntro();
+    };
+    bgMusic.addEventListener(
+      "play",
+      () => {
         document.removeEventListener("pointerdown", unlockOnFirstGesture);
         document.removeEventListener("keydown", unlockOnFirstGesture);
-      }
-    };
+      },
+      { once: true }
+    );
+    tryStartIntro();
     document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
     document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
   }
