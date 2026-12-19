@@ -268,10 +268,6 @@
             <span class="kpi-label">Creator Form Clicks</span>
             <div class="kpi-value" id="statForm">&mdash;</div>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Music Plays</span>
-            <div class="kpi-value" id="statMusic">&mdash;</div>
-          </div>
         </div>
 
         <div class="dash-panels">
@@ -337,9 +333,6 @@
     </div>
   </main>
 
-  <!-- 5.8s real acoustic piano clip: Erik Satie by Rafi Simcha, CC BY 3.0 -->
-  <audio id="loginPiano" src="assets/piano-intro.mp3?v=2" preload="auto"></audio>
-
   <script>
     (() => {
       "use strict";
@@ -379,21 +372,19 @@
 
       const loadStats = async () => {
         lastUpdated.textContent = "Refreshing live counts...";
-        const [visits, desktop, mobile, wa, form, channel, ig, music] = await Promise.all([
+        const [visits, desktop, mobile, wa, form, channel, ig] = await Promise.all([
           fetchCount("artsymedia-seventhofspring-2026"),
           fetchCount("artsymedia-seventhofspring-desktop-2026"),
           fetchCount("artsymedia-seventhofspring-mobile-2026"),
           fetchCount("artsymedia-seventhofspring-wa-2026"),
           fetchCount("artsymedia-seventhofspring-form-2026"),
           fetchCount("artsymedia-seventhofspring-channel-2026"),
-          fetchCount("artsymedia-seventhofspring-ig-2026"),
-          fetchCount("artsymedia-seventhofspring-music-2026")
+          fetchCount("artsymedia-seventhofspring-ig-2026")
         ]);
 
         document.getElementById("statVisits").textContent = fmt(visits);
         document.getElementById("statWa").textContent = fmt(wa);
         document.getElementById("statForm").textContent = fmt(form);
-        document.getElementById("statMusic").textContent = fmt(music);
 
         document.getElementById("statDesktop").textContent = fmt(desktop);
         document.getElementById("statMobile").textContent = fmt(mobile);
@@ -441,11 +432,6 @@
         const hash = await sha256Hex(`${u}:${p}`);
         if (hash === EXPECTED_HASH) {
           sessionStorage.setItem(AUTH_KEY, EXPECTED_HASH);
-          const loginPiano = document.getElementById("loginPiano");
-          if (loginPiano) {
-            loginPiano.volume = 0.42;
-            loginPiano.play().catch(() => {});
-          }
           showDashboard();
         } else {
           loginError.textContent = "Invalid username or password.";

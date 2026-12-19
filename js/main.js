@@ -515,69 +515,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. One-Shot Soothing Piano Greeting (5.8s)
-     ------------------------------------------------------------------------ */
-  const bgMusic = document.getElementById("bgMusic");
-  const TARGET_VOLUME = 0.42;
-  let fadeTimer = null;
-  let introPlayed = false;
-
-  try {
-    introPlayed = sessionStorage.getItem("artsy_intro_played") === "1";
-  } catch (_) {}
-
-  const fadeToVolume = (audio, target) => {
-    if (fadeTimer) window.clearInterval(fadeTimer);
-    audio.volume = 0.05;
-    fadeTimer = window.setInterval(() => {
-      if (audio.paused) {
-        window.clearInterval(fadeTimer);
-        fadeTimer = null;
-        return;
-      }
-      const next = Math.min(target, audio.volume + 0.05);
-      audio.volume = next;
-      if (next >= target) {
-        window.clearInterval(fadeTimer);
-        fadeTimer = null;
-      }
-    }, 50);
-  };
-
-  const tryStartIntro = async () => {
-    if (!bgMusic || introPlayed || !bgMusic.paused) return;
-    try {
-      bgMusic.volume = 0.05;
-      await bgMusic.play();
-      introPlayed = true;
-      try {
-        sessionStorage.setItem("artsy_intro_played", "1");
-      } catch (_) {}
-      fadeToVolume(bgMusic, TARGET_VOLUME);
-    } catch (_) {
-      // Browser blocked unmuted autoplay; will trigger on first user interaction
-    }
-  };
-
-  if (bgMusic && !introPlayed) {
-    const unlockOnFirstGesture = () => {
-      tryStartIntro();
-    };
-    bgMusic.addEventListener(
-      "play",
-      () => {
-        document.removeEventListener("pointerdown", unlockOnFirstGesture);
-        document.removeEventListener("keydown", unlockOnFirstGesture);
-      },
-      { once: true }
-    );
-    tryStartIntro();
-    document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
-    document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
-     11. Silent Background Visitor & Engagement Tracking (Owner Dashboard)
+     10. Silent Background Visitor & Engagement Tracking (Owner Dashboard)
      ------------------------------------------------------------------------ */
   const COUNTER_BASE = "https://countapi.mileshilliard.com/api/v1/hit";
   const trackHit = (key, { onceKey = null, keepalive = false } = {}) => {
@@ -610,12 +548,6 @@
       : "artsymedia-seventhofspring-desktop-2026",
     { onceKey: "artsy_device_logged" }
   );
-
-  if (bgMusic) {
-    bgMusic.addEventListener("play", () => {
-      trackHit("artsymedia-seventhofspring-music-2026", { onceKey: "artsy_music_logged" });
-    });
-  }
 
   document.querySelectorAll("a[href]").forEach((link) => {
     link.addEventListener("click", () => {
