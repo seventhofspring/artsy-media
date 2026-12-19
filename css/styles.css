@@ -1811,16 +1811,16 @@ body.is-ready .reveal-hero {
 }
 
 .founder-card {
-  background: linear-gradient(145deg, var(--butter) 0%, #FFFFFF 54%, var(--sky) 100%);
-  border: 1px solid rgba(178, 4, 13, 0.14);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  padding: 0.85rem;
-  box-shadow: var(--shadow-elevated);
-  max-width: 400px;
+  padding: 0.6rem;
+  box-shadow: var(--shadow-soft);
+  max-width: 390px;
 }
 
 .founder-frame {
-  border-radius: calc(var(--radius-lg) - 8px);
+  border-radius: calc(var(--radius-lg) - 6px);
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background: var(--surface-muted);
@@ -1839,16 +1839,13 @@ body.is-ready .reveal-hero {
 }
 
 .founder-role {
-  display: inline-block;
-  margin: 0.9rem 0 1.35rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: var(--butter);
-  border: 1px solid rgba(178, 4, 13, 0.16);
-  font-size: 0.86rem;
-  font-weight: 600;
+  margin: 0.65rem 0 1.35rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--crimson);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .founder-bio {
